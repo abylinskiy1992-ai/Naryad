@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Наряд — симулятор чистки</title>
+<meta name="theme-color" content="#11150e">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M5 11h14m-7-9v9"/><path d="M11 3a6 6 0 0 0-5 7h5z" fill="currentColor"/></symbol>
+<symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0l4 11h12l-9.5 7.3 3.6 11.6-10.1-7-10.1 7 3.6-11.6L0 11h12Z"/></symbol>
+</defs></svg>
+<canvas id="game" tabindex="0" aria-label="Зажми левую кнопку мыши или коснись экрана и води вилкой по пятнам"></canvas>
+<div class="film"></div><div class="lines"></div>
+<div id="hud" hidden>
+<header>
+<div class="brand"><img src="icon.svg" alt=""><div><b>НАРЯД</b><small>ГАУПТВАХТА</small></div></div>
+<div class="progress"><div class="row"><label for="gauge">Чистота</label><strong id="percent">0%</strong></div><div id="gauge" role="progressbar" aria-label="Чистота" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div id="bar"></div></div></div>
+<nav>
+<button id="audio" aria-label="Выключить звук" title="Звук (M)"><svg><use id="speaker" href="#sound"/></svg></button>
+<button id="full" aria-label="Полный экран" title="Полный экран (F)"><svg><use href="#expand"/></svg></button>
+<button id="stop" aria-label="Пауза" title="Пауза (Esc)"><svg><use href="#pause"/></svg></button>
+</nav>
+</header>
+<div id="target"></div><div id="bits"></div>
+<div class="clock"><i></i><span id="time">00:00</span></div>
+<div id="tip"><svg><use href="#mouse"/></svg><span id="instruction">Зажми ЛКМ и води вилкой по пятнам</span></div>
+<div class="code">КАМ<span> 01</span></div>
+</div>
+<section id="dialog" hidden>
+<article>
+<div class="kicker"><svg><use href="#star"/></svg><span id="status">ГАУПТВАХТА</span><svg><use href="#star"/></svg></div>
+<h1 id="headline">Пауза</h1>
+<p id="summary"></p>
+<button id="proceed">Продолжить</button>
+<button id="retry">Начать заново</button>
+</article>
+</section>
+<section id="load">
+<div class="loadbox">
+<img src="icon.svg" alt=""><h1>НАРЯД</h1>
+<div class="track"><div id="loading"></div></div>
+<div id="message">Подготовка помещения…</div>
+<button id="reload" hidden>Повторить</button>
+</div>
+</section>
+<script src="game.js"></script>
+</body></html>
